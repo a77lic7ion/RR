@@ -1,0 +1,105 @@
+
+ Recruit Raptor: Application Blueprint
+
+ 1. Core Concept
+
+Recruit Raptor is an AI-powered, single-page recruitment dashboard. It's a modern, browser-based application that helps recruiters manage candidates, schedule interviews, and visualize data. The entire application runs in the browser without a build step, loading libraries like React and Tailwind CSS from a CDN.
+
+ 2. Overall Layout & Navigation
+
+The application has a clean, two-column layout:
+
+*   Sidebar (Left Column): A fixed vertical navigation bar on the left side of the screen. It contains the application logo at the top and a list of navigation links with icons. The active view is highlighted.
+    *   Navigation Links:
+        *   Dashboard
+        *   Candidates
+        *   Find Candidates
+        *   Jobs
+        *   Interviews
+        *   Reports
+        *   Settings
+*   Main Content Area (Right Column): This is the primary workspace where the selected view is rendered. It takes up the rest of the screen and displays the content for the active navigation link.
+
+ 3. Key Views & Functionality
+
+The application's functionality is broken down into several distinct views that render in the Main Content Area.
+
+A. Dashboard View
+This is the landing page. It provides an at-a-glance summary of recruitment activities.
+*   Layout: A grid of "Card" components.
+*   Components:
+    *   Quick Action Cards: Buttons for "Add New Candidate" and "Schedule Interview."
+    *   Key Metrics Cards: Display simple stats like "Total Candidates," "Open Positions," and "Interviews this Week."
+    *   Recent Activity Feed: A list showing recent actions, such as "John Doe's status was updated to Hired" or "Interview scheduled with Jane Smith."
+
+B. Candidates View
+This view is for managing all candidates in the system.
+*   Layout: A filter bar at the top, followed by a responsive grid of candidate profile cards.
+*   Components:
+    *   Filter Bar: Contains a search input to filter candidates by name and dropdowns to filter by status (e.g., "New," "Screening," "Hired") or job.
+    *   Candidate Card: A summary card for each candidate, displaying:
+        *   Candidate's photo and name.
+        *   Current job application (e.g., "Senior Frontend Developer").
+        *   Current status (e.g., "Interviewing").
+        *   Action buttons for "View Profile" and "Edit."
+    *   Add/Edit Candidate Modal: A pop-up form for creating or updating a candidate's profile. The form includes fields for:
+        *   Personal Details (Name, Email, Phone).
+        *   Resume/CV upload (simulated).
+        *   Social links (LinkedIn, GitHub).
+        *   Status, Job, and custom flags.
+
+C. Find Candidates View
+A specialized search interface to discover candidates based on company profiles.
+*   Layout: A list of company profiles on the left and a candidate display area on the right.
+*   Components:
+    *   Company List: A searchable list of companies. Clicking a company displays its associated candidates.
+    *   Candidate Display: Shows a grid of candidate cards associated with the selected company.
+
+D. Interviews View
+A calendar-based view for managing all scheduled interviews.
+*   Layout: A full-page calendar component.
+*   Components:
+    *   Calendar: Displays days of the month. Scheduled interviews appear as events on the calendar.
+    *   Interview Event: A clickable item on the calendar showing the candidate's name and time.
+    *   Schedule/Edit Interview Modal: A pop-up form for creating or modifying an interview. It includes:
+        *   Candidate selection dropdown.
+        *   Job selection dropdown.
+        *   Date and Time pickers.
+        *   Interview type (e.g., "Phone Screen," "Technical," "On-site").
+        *   Notes section.
+
+E. Reports View
+This view provides data visualizations for key recruitment metrics.
+*   Layout: A series of charts displayed in cards.
+*   Components:
+    *   Candidates by Status Chart: A bar chart showing the number of candidates in each stage of the pipeline (New, Screening, Hired, etc.).
+    *   Hires Over Time Chart: A line chart showing the number of hires per month over the last year.
+
+F. Settings View
+Allows the user to configure application-wide settings.
+*   Layout: A simple form with labeled input fields.
+*   Components:
+    *   AI Provider Selection: A dropdown to select the AI model for resume analysis (e.g., "Google Gemini").
+    *   API Key Input: A field to enter the API key for the selected AI service.
+    *   Theme Toggle: A switch to toggle between Light and Dark mode for the UI.
+
+ 4. Core UI Primitives (Reusable Components)
+
+The entire interface is built from a set of common, reusable components:
+
+*   Card: A container with a subtle border, shadow, and rounded corners. Used everywhere to group content.
+*   Button: A clickable element with different styles for primary, secondary, and destructive actions.
+*   Input: A standard text input field with a label.
+*   Dropdown (Select): A custom-styled dropdown menu.
+*   Modal: A pop-up dialog that appears over the main content, used for forms like "Add Candidate" or "Schedule Interview."
+*   Icon: A component to render icons (e.g., from Lucide Icons) with consistent sizing and styling.
+*   Notification: A small, temporary pop-up that appears at the top or bottom of the screen to confirm an action (e.g., "Candidate saved successfully").
+
+ 5. AI Integration (Gemini)
+
+*   Functionality: The primary AI feature is Resume Analysis.
+*   Workflow:
+    1.  When a new candidate is being added, the user can provide the text from their resume.
+    2.  A button labeled "Analyze with AI" sends this text to the Google Gemini API.
+    3.  The AI is prompted to extract key information like skills, years of experience, and a brief summary.
+    4.  The extracted information automatically populates the relevant fields in the "Add Candidate" form, saving the recruiter manual data entry time.
